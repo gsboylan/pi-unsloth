@@ -1,0 +1,13 @@
+{
+  "name": "pi-unsloth",
+  "version": "1.0.0",
+  "description": "Pi extension registering the local Unsloth model server as a provider with live model refresh",
+  "keywords": ["pi-package", "pi-extension", "unsloth", "llama.cpp"],
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./extensions/unsloth.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}

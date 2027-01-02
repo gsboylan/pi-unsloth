@@ -21,20 +21,24 @@ the server's `capabilities`.
 
 ## Configuration
 
-By default, pi-unsloth passes no API key. If your Unsloth server is running on
-the machine you run Pi on, and if you have Unsloth configured for keyless API access
-for chat/inference/tools on localhost (under Settings > Remote & LAN > Keyless
-API Access), no further configuration is required.
+By default, pi-unsloth passes no API key. This should be sufficient to run
+`pi --list-models` and get a real model list in response.
 
-If Unsloth is running off-localhost or if your configuration requires an API key,
-this extension reads the URL and key from the following env variables:
+Pi requires a real API key in order to send inference queries. At the time of
+writing, this is the case even if you have Unsloth configured to accept keyless
+queries for chat/inference/tools from localhost clients. You can configure your
+access parameters via the following env variables:
 
 | Env var | Default | Purpose |
 |---|---|---|
 | `UNSLOTH_BASE_URL` | `http://localhost:8888/v1` | Server base URL |
 | `UNSLOTH_API_KEY` | unset | Bearer token required for servers with auth enabled (remote/public). |
 
-The model catalog is cached to `~/.pi/agent/unsloth-models.json` after each
+You can also configure the API key by entering `/login` in the Pi TUI and
+selecting the `with an API key` option, then selecting Unsloth to enter an API
+key you've created through the Unsloth GUI.
+
+The model catalog is cached to `~/.pi/agent/models-store.json` after each
 refresh so models are available synchronously on startup. If the server is
 unreachable, the cached list is used.
 
